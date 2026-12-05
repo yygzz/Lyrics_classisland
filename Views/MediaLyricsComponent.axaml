@@ -1,0 +1,87 @@
+<controls:ComponentBase x:TypeArguments="models:MediaLyricsSettings"
+                         x:Class="LyricsClassIsland.Views.MediaLyricsComponent"
+                         xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                         xmlns:controls="clr-namespace:ClassIsland.Core.Abstractions.Controls;assembly=ClassIsland.Core"
+                         xmlns:models="clr-namespace:LyricsClassIsland.Models"
+                         xmlns:local="clr-namespace:LyricsClassIsland.Views"
+                         mc:Ignorable="d"
+                         d:DesignHeight="47"
+                         d:DesignWidth="657">
+    <controls:ComponentBase.Styles>
+        <Styles>
+            <StyleInclude Source="avares://MediaLyricsPlugin/Styles/MediaLyrics.axaml" />
+        </Styles>
+    </controls:ComponentBase.Styles>
+    <!-- 不自绘卡片背景，跟随主界面主题（文字继承主界面前景色，强调色来自主题资源） -->
+    <Border DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:MediaLyricsComponent}}"
+            Classes="media-content"
+            ClipToBounds="True"
+            IsVisible="{Binding ViewModel.ShowContent}"
+            MaxWidth="720">
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,*" ColumnSpacing="{Binding ViewModel.CoverColumnSpacing}">
+            <Border Grid.Row="0"
+                    Grid.Column="0"
+                    Classes="media-cover"
+                    IsVisible="{Binding ViewModel.ShowCover}"
+                    Width="{Binding ViewModel.CoverSize}"
+                    Height="{Binding ViewModel.CoverSize}"
+                    CornerRadius="{Binding ViewModel.CoverCornerRadius}"
+                    VerticalAlignment="Center"
+                    ClipToBounds="True">
+                <Panel>
+                    <TextBlock Classes="media-placeholder"
+                               Text="&#xE9B0;"
+                               FontFamily="{DynamicResource FluentIcons}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsVisible="{Binding !ViewModel.HasCover}" />
+                    <Image Source="{Binding ViewModel.Cover}"
+                           Stretch="UniformToFill"
+                           IsVisible="{Binding ViewModel.HasCover}" />
+                </Panel>
+            </Border>
+
+            <StackPanel Grid.Row="0"
+                        Grid.Column="1"
+                        Spacing="3"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="media-title"
+                           Text="{Binding ViewModel.Title}"
+                           FontSize="{Binding ViewModel.TitleFontSize}"
+                           TextTrimming="CharacterEllipsis"
+                           MaxLines="1"
+                           ToolTip.Tip="{Binding ViewModel.Title}" />
+                <TextBlock Classes="media-subtitle"
+                           Text="{Binding ViewModel.MediaSubtitle}"
+                           TextTrimming="CharacterEllipsis"
+                           MaxLines="1"
+                           ToolTip.Tip="{Binding ViewModel.MediaSubtitle}" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="2"
+                       Classes="media-lyric"
+                       Text="{Binding ViewModel.CurrentLyric}"
+                       FontSize="{Binding ViewModel.LyricsFontSize}"
+                       FontWeight="{Binding ViewModel.LyricsFontWeight}"
+                       TextAlignment="{Binding ViewModel.LyricsAlignment}"
+                       TextTrimming="CharacterEllipsis"
+                       MaxLines="1"
+                       VerticalAlignment="Center"
+                       ToolTip.Tip="{Binding ViewModel.CurrentLyric}" />
+
+            <ProgressBar Grid.Row="1"
+                         Grid.Column="0"
+                         Grid.ColumnSpan="3"
+                         Classes="media-progress"
+                         Minimum="0"
+                         Maximum="100"
+                         Height="{Binding ViewModel.ProgressHeight}"
+                         Value="{Binding ViewModel.Progress}"
+                         IsVisible="{Binding ViewModel.ShowProgress}" />
+        </Grid>
+    </Border>
+</controls:ComponentBase>

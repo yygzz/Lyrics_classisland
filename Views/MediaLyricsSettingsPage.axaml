@@ -1,0 +1,272 @@
+<ci:SettingsPageBase x:Class="LyricsClassIsland.Views.MediaLyricsSettingsPage"
+                      xmlns="https://github.com/avaloniaui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                      xmlns:local="clr-namespace:LyricsClassIsland.Views"
+                      xmlns:fluent="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+                      mc:Ignorable="d"
+                      d:DesignHeight="620"
+                      d:DesignWidth="760">
+    <ci:SettingsPageBase.Styles>
+        <Styles>
+            <StyleInclude Source="avares://MediaLyricsPlugin/Styles/MediaLyrics.axaml" />
+        </Styles>
+    </ci:SettingsPageBase.Styles>
+    <ScrollViewer DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:MediaLyricsSettingsPage}}">
+        <StackPanel Classes="settings-container animated-intro">
+            <StackPanel Classes="media-settings-section" Orientation="Horizontal" Spacing="6" Margin="0 0 0 4">
+                <TextBlock Text="&#xE9B0;" FontFamily="{DynamicResource FluentIcons}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Text="歌词来源" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xF464;}"
+                                     Header="在线歌词"
+                                     Description="优先读取本地 LRC；没有本地歌词时，将歌曲名、歌手、专辑和时长发送给 LRCLIB 查询。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.EnableOnlineLyrics, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xF17E;}"
+                                     Header="本地歌词目录"
+                                     Description="支持 UTF-8、UTF-16 和常见 GBK 编码的 .lrc 文件，可递归搜索子目录。">
+                <fluent:SettingsExpander.Footer>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" MinWidth="360">
+                        <TextBox Text="{Binding Settings.LyricsDirectory, Mode=TwoWay}"
+                                 Watermark="选择存放 .lrc 文件的文件夹" />
+                        <Button Grid.Column="1" Content="浏览…" Click="BrowseLyricsDirectory" />
+                    </Grid>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE304;}"
+                                     Header="歌词偏移"
+                                     Description="歌词整体提前或延后；正值表示歌词更早出现，负值表示更晚出现。">
+                <fluent:SettingsExpander.Footer>
+                    <ci:Field VerticalAlignment="Center" Suffix="秒">
+                        <NumericUpDown Minimum="-10"
+                                       Maximum="10"
+                                       Increment="0.1"
+                                       FormatString="0.0"
+                                       Value="{Binding Settings.LyricsOffsetSeconds, Mode=TwoWay}" />
+                    </ci:Field>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <StackPanel Classes="media-settings-section" Orientation="Horizontal" Spacing="6" Margin="0 8 0 4">
+                <TextBlock Text="&#xF26F;" FontFamily="{DynamicResource FluentIcons}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Text="文字显示" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE510;}"
+                                     Header="默认标题字号"
+                                     Description="歌曲名的字号，新组件或选择“跟随全局”的组件使用此字号。">
+                <fluent:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="12"
+                                Maximum="18"
+                                Width="180"
+                                TickFrequency="1"
+                                TickPlacement="None"
+                                IsSnapToTickEnabled="True"
+                                Classes="auto-tooltip"
+                                Value="{Binding Settings.TitleFontSize, Mode=TwoWay}" />
+                        <TextBlock Classes="settings-value"
+                                   Text="{Binding Settings.TitleFontSize, StringFormat={}{0:0}}" />
+                    </StackPanel>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xF273;}"
+                                     Header="默认歌词字号"
+                                     Description="当前歌词行的字号，新组件或选择“跟随全局”的组件使用此字号。">
+                <fluent:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="14"
+                                Maximum="20"
+                                Width="180"
+                                TickFrequency="1"
+                                TickPlacement="None"
+                                IsSnapToTickEnabled="True"
+                                Classes="auto-tooltip"
+                                Value="{Binding Settings.LyricsFontSize, Mode=TwoWay}" />
+                        <TextBlock Classes="settings-value"
+                                   Text="{Binding Settings.LyricsFontSize, StringFormat={}{0:0}}" />
+                    </StackPanel>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xEC54;}"
+                                     Header="歌词加粗"
+                                     Description="开启后当前歌词行以半粗体显示，更加醒目。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.LyricsSemiBold, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE15F;}"
+                                     Header="歌词对齐"
+                                     Description="当前歌词行在组件中的水平对齐方向。">
+                <fluent:SettingsExpander.Footer>
+                    <ComboBox SelectedIndex="{Binding Settings.LyricAlignment, Mode=TwoWay}" MinWidth="120">
+                        <ComboBoxItem>右对齐</ComboBoxItem>
+                        <ComboBoxItem>左对齐</ComboBoxItem>
+                    </ComboBox>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xF465;}"
+                                     Header="副标题内容"
+                                     Description="歌曲名下方的说明文字。专辑名与歌名相同时会自动去重。">
+                <fluent:SettingsExpander.Footer>
+                    <ComboBox SelectedIndex="{Binding Settings.SubtitleMode, Mode=TwoWay}" MinWidth="120">
+                        <ComboBoxItem>歌手 · 专辑</ComboBoxItem>
+                        <ComboBoxItem>仅歌手</ComboBoxItem>
+                        <ComboBoxItem>仅专辑</ComboBoxItem>
+                        <ComboBoxItem>不显示</ComboBoxItem>
+                    </ComboBox>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <StackPanel Classes="media-settings-section" Orientation="Horizontal" Spacing="6" Margin="0 8 0 4">
+                <TextBlock Text="&#xEEED;" FontFamily="{DynamicResource FluentIcons}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Text="封面与进度" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xEEED;}"
+                                     Header="默认显示封面"
+                                     Description="显示播放器通过 Windows 媒体会话提供的专辑封面。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowCover, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xED39;}"
+                                     Header="封面大小"
+                                     Description="专辑封面的边长，范围 20–40 像素。">
+                <fluent:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="20"
+                                Maximum="40"
+                                Width="180"
+                                TickFrequency="1"
+                                TickPlacement="None"
+                                IsSnapToTickEnabled="True"
+                                Classes="auto-tooltip"
+                                Value="{Binding Settings.CoverSize, Mode=TwoWay}" />
+                        <TextBlock Classes="settings-value"
+                                   Text="{Binding Settings.CoverSize, StringFormat={}{0:0}}" />
+                    </StackPanel>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xEA1D;}"
+                                     Header="封面圆角"
+                                     Description="专辑封面的圆角半径，范围 0–16 像素。">
+                <fluent:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="0"
+                                Maximum="16"
+                                Width="180"
+                                TickFrequency="1"
+                                TickPlacement="None"
+                                IsSnapToTickEnabled="True"
+                                Classes="auto-tooltip"
+                                Value="{Binding Settings.CoverCornerRadius, Mode=TwoWay}" />
+                        <TextBlock Classes="settings-value"
+                                   Text="{Binding Settings.CoverCornerRadius, StringFormat={}{0:0}}" />
+                    </StackPanel>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xEC26;}"
+                                     Header="默认显示播放进度"
+                                     Description="在组件底部显示细进度条，不占用额外文字空间。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowProgress, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE85F;}"
+                                     Header="进度条高度"
+                                     Description="底部进度条的粗细，范围 2–6 像素。">
+                <fluent:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="2"
+                                Maximum="6"
+                                Width="180"
+                                TickFrequency="1"
+                                TickPlacement="None"
+                                IsSnapToTickEnabled="True"
+                                Classes="auto-tooltip"
+                                Value="{Binding Settings.ProgressHeight, Mode=TwoWay}" />
+                        <TextBlock Classes="settings-value"
+                                   Text="{Binding Settings.ProgressHeight, StringFormat={}{0:0}}" />
+                    </StackPanel>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE075;}"
+                                     Header="默认无媒体时隐藏"
+                                     Description="没有正在播放的媒体时自动隐藏整个组件。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.HideWhenIdle, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <StackPanel Classes="media-settings-section" Orientation="Horizontal" Spacing="6" Margin="0 8 0 4">
+                <TextBlock Text="&#xF4D1;" FontFamily="{DynamicResource FluentIcons}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Text="高级" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE85F;}"
+                                     Header="封面加载超时"
+                                     Description="封面读取超过此时间后会放弃，不阻塞歌曲信息与歌词；修改会应用到后续封面加载。范围 200–5000 毫秒。">
+                <fluent:SettingsExpander.Footer>
+                    <ci:Field VerticalAlignment="Center" Suffix="毫秒">
+                        <NumericUpDown Minimum="200"
+                                       Maximum="5000"
+                                       Increment="100"
+                                       FormatString="0"
+                                       Value="{Binding Settings.ThumbnailTimeoutMilliseconds, Mode=TwoWay}" />
+                    </ci:Field>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE62F;}"
+                                     Header="在线歌词请求超时"
+                                     Description="LRCLIB 请求超过此时间后会停止等待；修改会应用到后续歌词请求。范围 1–30 秒。">
+                <fluent:SettingsExpander.Footer>
+                    <ci:Field VerticalAlignment="Center" Suffix="秒">
+                        <NumericUpDown Minimum="1"
+                                       Maximum="30"
+                                       Increment="1"
+                                       FormatString="0"
+                                       Value="{Binding Settings.LyricsRequestTimeoutSeconds, Mode=TwoWay}" />
+                    </ci:Field>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE4D2;}"
+                                     Header="播放进度刷新间隔"
+                                     Description="间隔越短进度越平滑，但界面更新更频繁；修改最多在当前刷新周期后生效。范围 100–2000 毫秒。">
+                <fluent:SettingsExpander.Footer>
+                    <ci:Field VerticalAlignment="Center" Suffix="毫秒">
+                        <NumericUpDown Minimum="100"
+                                       Maximum="2000"
+                                       Increment="50"
+                                       FormatString="0"
+                                       Value="{Binding Settings.ProgressRefreshIntervalMilliseconds, Mode=TwoWay}" />
+                    </ci:Field>
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <Button Margin="4,8,4,0"
+                    HorizontalAlignment="Left"
+                    Content="恢复默认设置"
+                    Click="ResetToDefaults" />
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>

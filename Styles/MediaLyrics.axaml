@@ -1,0 +1,45 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 组件外观跟随主界面主题：文字继承主界面前景色，颜色均取自主题资源 -->
+
+    <Style Selector="Border.media-cover">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.media-title">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="TextBlock.media-subtitle">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Opacity" Value="0.75" />
+    </Style>
+
+    <Style Selector="TextBlock.media-lyric">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="TextBlock.media-placeholder">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Opacity" Value="0.65" />
+    </Style>
+
+    <Style Selector="ProgressBar.media-progress">
+        <Setter Property="Height" Value="3" />
+        <Setter Property="MinHeight" Value="0" />
+        <!-- 文字与进度条、进度条与组件底边之间留出呼吸空间 -->
+        <Setter Property="Margin" Value="0,3,0,1" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.settings-value">
+        <Setter Property="MinWidth" Value="32" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+</Styles>
