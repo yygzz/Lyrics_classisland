@@ -136,7 +136,7 @@ public class ComponentBindingTests
         Assert.Equal(new[] { "歌词来源", "文字显示", "封面与进度", "高级" }, sections.Select(section => section.Children.OfType<TextBlock>().Last().Text));
         Assert.Empty(root.GetVisualDescendants().OfType<TabControl>());
         var expanders = root.GetVisualDescendants().OfType<global::FluentAvalonia.UI.Controls.SettingsExpander>().ToList();
-        Assert.Equal(17, expanders.Count);
+        Assert.Equal(18, expanders.Count);
         window.Close();
     }
 
@@ -181,6 +181,18 @@ public class ComponentBindingTests
             var lyric = Assert.Single(grid.Children.OfType<TextBlock>(), text => text.Text == longLyric);
             Assert.Equal(longLyric, ToolTip.GetTip(lyric));
         }
+
+        component.Settings.ShowCover = true;
+        component.Settings.ShowProgress = true;
+        component.Settings.TitleFontSize = 18;
+        component.Settings.CoverSize = 40;
+        var globalSettings = (PluginSettings)typeof(MediaLyricsViewModel)
+            .GetField("_globalSettings", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .GetValue(component.ViewModel)!;
+        globalSettings.ProgressHeight = 6;
+        Dispatcher.UIThread.RunJobs();
+        root.Measure(new Size(280, double.PositiveInfinity));
+        Assert.InRange(root.DesiredSize.Height, 0, 51);
     }
 
     private static void SetViewModelProperty(MediaLyricsComponent component, string propertyName, object value)
@@ -190,9 +202,11 @@ public class ComponentBindingTests
 
     private static MediaLyricsComponent CreateComponent(MediaSessionService media)
     {
+        var settings = new PluginSettings();
         var lyrics = new LyricsProvider(
             new LocalLyricsResolver(),
-            new LrclibClient(new PluginSettings()),
+            new LrclibClient(settings),
+            new NetEaseLyricsClient(settings),
             NullLogger<LyricsProvider>.Instance);
         var component = new MediaLyricsComponent(media, lyrics, new PluginSettings());
         typeof(ComponentBase).GetProperty("SettingsInternal", BindingFlags.Instance | BindingFlags.NonPublic)!

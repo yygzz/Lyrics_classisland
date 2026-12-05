@@ -15,6 +15,9 @@ public class PluginSettingsPersistenceTests
             var expected = new PluginSettings
             {
                 EnableOnlineLyrics = false,
+                EnableNetEaseLyrics = false,
+                NetEaseLyricsApiUrl = "",
+                NetEaseLyricsTranslation = true,
                 LyricsDirectory = @"D:\Lyrics",
                 LyricsFontSize = 20,
                 ThumbnailTimeoutMilliseconds = 800,
@@ -27,6 +30,9 @@ public class PluginSettingsPersistenceTests
 
             Assert.NotNull(actual);
             Assert.False(actual.EnableOnlineLyrics);
+            Assert.False(actual.EnableNetEaseLyrics);
+            Assert.Equal(string.Empty, actual.NetEaseLyricsApiUrl);
+            Assert.True(actual.NetEaseLyricsTranslation);
             Assert.Equal(@"D:\Lyrics", actual.LyricsDirectory);
             Assert.Equal(20, actual.LyricsFontSize);
             Assert.Equal(800, actual.ThumbnailTimeoutMilliseconds);

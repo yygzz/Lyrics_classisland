@@ -1,0 +1,37 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - "*.*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test
+        run: dotnet test MediaLyricsPlugin.Tests/MediaLyricsPlugin.Tests.csproj -c Release
+
+      - name: Publish plugin
+        run: dotnet publish MediaLyricsPlugin.csproj -c Release
+
+      - name: Create release with checksum
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $md5 = (Get-FileHash "cipx/MediaLyricsPlugin.cipx" -Algorithm MD5).Hash.ToLowerInvariant()
+          $notes = '<!-- CLASSISLAND_PKG_MD5 {{"MediaLyricsPlugin.cipx": "{0}"}} -->' -f $md5
+          gh release create $env:GITHUB_REF_NAME "cipx/MediaLyricsPlugin.cipx" --repo "${{ github.repository }}" --title $env:GITHUB_REF_NAME --notes $notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

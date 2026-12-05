@@ -20,7 +20,7 @@ public class PluginPackageTests
         using var manifestStream = manifest!.Open();
         using var manifestReader = new StreamReader(manifestStream, Encoding.UTF8);
         var manifestText = manifestReader.ReadToEnd();
-        Assert.Contains("version: 1.3.0.0", manifestText);
+        Assert.Contains("version: 1.0.0.0", manifestText);
         Assert.Contains("icon: icon.png", manifestText);
         Assert.Contains("readme: README.md", manifestText);
         Assert.DoesNotContain("dependencies:", manifestText);

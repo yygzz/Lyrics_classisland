@@ -394,7 +394,11 @@ public sealed class MediaLyricsViewModel(
 
             _effectiveSettings = EffectiveMediaLyricsSettings.Resolve(_settings, _globalSettings);
             ApplyVisualSettings();
-            if (e.PropertyName is nameof(PluginSettings.EnableOnlineLyrics) or nameof(PluginSettings.LyricsDirectory))
+            if (e.PropertyName is nameof(PluginSettings.EnableOnlineLyrics)
+                or nameof(PluginSettings.EnableNetEaseLyrics)
+                or nameof(PluginSettings.NetEaseLyricsApiUrl)
+                or nameof(PluginSettings.NetEaseLyricsTranslation)
+                or nameof(PluginSettings.LyricsDirectory))
             {
                 if (_snapshot.HasMedia)
                 {

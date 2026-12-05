@@ -4,6 +4,8 @@ namespace LyricsClassIsland.Services;
 
 public sealed record EffectiveMediaLyricsSettings(
     bool EnableOnlineLyrics,
+    bool EnableNetEaseLyrics,
+    string NetEaseLyricsApiUrl,
     string LyricsDirectory,
     double TitleFontSize,
     double LyricsFontSize,
@@ -24,6 +26,8 @@ public sealed record EffectiveMediaLyricsSettings(
     {
         return new EffectiveMediaLyricsSettings(
             global.EnableOnlineLyrics,
+            global.EnableNetEaseLyrics,
+            global.NetEaseLyricsApiUrl,
             global.LyricsDirectory,
             component.TitleFontSize ?? global.TitleFontSize,
             component.LyricsFontSize ?? global.LyricsFontSize,

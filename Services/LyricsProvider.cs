@@ -6,6 +6,7 @@ namespace LyricsClassIsland.Services;
 public sealed class LyricsProvider(
     LocalLyricsResolver localLyricsResolver,
     LrclibClient lrclibClient,
+    NetEaseLyricsClient netEaseLyricsClient,
     ILogger<LyricsProvider> logger)
 {
     public async Task<LyricsLoadResult> ResolveAsync(
@@ -39,11 +40,16 @@ public sealed class LyricsProvider(
             }
         }
 
+        LyricsLoadResult? onlineResult = null;
         if (settings.EnableOnlineLyrics)
         {
             try
             {
-                return await lrclibClient.GetAsync(track, cancellationToken).ConfigureAwait(false);
+                onlineResult = await lrclibClient.GetAsync(track, cancellationToken).ConfigureAwait(false);
+                if (onlineResult.Document != null)
+                {
+                    return onlineResult;
+                }
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -51,12 +57,35 @@ public sealed class LyricsProvider(
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
             {
-                logger.LogWarning(ex, "查询在线歌词失败。");
-                return new LyricsLoadResult(null, "在线歌词连接失败，请检查网络或添加本地 LRC。");
+                logger.LogWarning(ex, "查询 LRCLIB 歌词失败，尝试网易云歌词。");
+                onlineResult = new LyricsLoadResult(null, "在线歌词连接失败，请检查网络或添加本地 LRC。");
+            }
+
+            if (settings.EnableNetEaseLyrics)
+            {
+                try
+                {
+                    var netEaseResult = await netEaseLyricsClient.GetAsync(track, cancellationToken).ConfigureAwait(false);
+                    if (netEaseResult.Document != null)
+                    {
+                        return netEaseResult;
+                    }
+
+                    onlineResult = netEaseResult;
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+                {
+                    logger.LogWarning(ex, "查询网易云歌词失败。");
+                    onlineResult = new LyricsLoadResult(null, "在线歌词连接失败，请检查网络、网易云歌词或添加本地 LRC。");
+                }
             }
         }
 
-        return new LyricsLoadResult(null, localMessage.Length > 0
+        return onlineResult ?? new LyricsLoadResult(null, localMessage.Length > 0
             ? localMessage
             : "未找到歌词：请启用在线歌词，或在插件设置中选择本地 LRC 目录。");
     }

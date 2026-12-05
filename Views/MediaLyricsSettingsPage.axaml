@@ -23,9 +23,28 @@
 
             <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xF464;}"
                                      Header="在线歌词"
-                                     Description="优先读取本地 LRC；没有本地歌词时，将歌曲名、歌手、专辑和时长发送给 LRCLIB 查询。">
+                                     Description="优先读取本地 LRC；没有本地歌词时先查询 LRCLIB，再尝试网易云歌词。">
                 <fluent:SettingsExpander.Footer>
                     <ToggleSwitch IsChecked="{Binding Settings.EnableOnlineLyrics, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE8BB;}"
+                                     Header="网易云歌词"
+                                     Description="LRCLIB 未命中后直连 music.163.com 搜索并读取歌词；地址留空即直连，也可填写自建反向代理地址。">
+                <fluent:SettingsExpander.Footer>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" MinWidth="420">
+                        <TextBox Text="{Binding Settings.NetEaseLyricsApiUrl, Mode=TwoWay}"
+                                 Watermark="https://music.163.com"
+                                 IsEnabled="{Binding Settings.EnableNetEaseLyrics}" />
+                        <ToggleSwitch Grid.Column="1"
+                                      Content="翻译"
+                                      IsChecked="{Binding Settings.NetEaseLyricsTranslation, Mode=TwoWay}"
+                                      IsEnabled="{Binding Settings.EnableNetEaseLyrics}" />
+                        <ToggleSwitch Grid.Column="2"
+                                      Content="启用"
+                                      IsChecked="{Binding Settings.EnableNetEaseLyrics, Mode=TwoWay}" />
+                    </Grid>
                 </fluent:SettingsExpander.Footer>
             </fluent:SettingsExpander>
 
@@ -237,7 +256,7 @@
 
             <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE62F;}"
                                      Header="在线歌词请求超时"
-                                     Description="LRCLIB 请求超过此时间后会停止等待；修改会应用到后续歌词请求。范围 1–30 秒。">
+                                     Description="LRCLIB 或网易云歌词请求超过此时间后会停止等待；修改会应用到后续歌词请求。范围 1–30 秒。">
                 <fluent:SettingsExpander.Footer>
                     <ci:Field VerticalAlignment="Center" Suffix="秒">
                         <NumericUpDown Minimum="1"

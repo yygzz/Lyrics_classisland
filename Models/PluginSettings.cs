@@ -5,7 +5,13 @@ public sealed class PluginSettings : ObservableObject
     public static string DefaultLyricsDirectory { get; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Lyrics");
 
+    /// <summary>留空表示直连 music.163.com，填写时作为可选的反向代理基地址。</summary>
+    public const string DefaultNetEaseLyricsApiUrl = "";
+
     private bool _enableOnlineLyrics = true;
+    private bool _enableNetEaseLyrics = true;
+    private string _netEaseLyricsApiUrl = DefaultNetEaseLyricsApiUrl;
+    private bool _netEaseLyricsTranslation;
     private string _lyricsDirectory = DefaultLyricsDirectory;
     private double _titleFontSize = 14;
     private double _lyricsFontSize = 18;
@@ -33,6 +39,24 @@ public sealed class PluginSettings : ObservableObject
     {
         get => _lyricsDirectory;
         set => SetProperty(ref _lyricsDirectory, value);
+    }
+
+    public bool EnableNetEaseLyrics
+    {
+        get => _enableNetEaseLyrics;
+        set => SetProperty(ref _enableNetEaseLyrics, value);
+    }
+
+    public string NetEaseLyricsApiUrl
+    {
+        get => _netEaseLyricsApiUrl;
+        set => SetProperty(ref _netEaseLyricsApiUrl, value);
+    }
+
+    public bool NetEaseLyricsTranslation
+    {
+        get => _netEaseLyricsTranslation;
+        set => SetProperty(ref _netEaseLyricsTranslation, value);
     }
 
     public double TitleFontSize
@@ -130,6 +154,9 @@ public sealed class PluginSettings : ObservableObject
     public void ResetToDefaults()
     {
         EnableOnlineLyrics = true;
+        EnableNetEaseLyrics = true;
+        NetEaseLyricsApiUrl = DefaultNetEaseLyricsApiUrl;
+        NetEaseLyricsTranslation = false;
         LyricsDirectory = DefaultLyricsDirectory;
         TitleFontSize = 14;
         LyricsFontSize = 18;

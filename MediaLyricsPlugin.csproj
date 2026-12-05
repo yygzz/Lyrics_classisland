@@ -10,7 +10,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>MediaLyricsPlugin</AssemblyName>
     <RootNamespace>LyricsClassIsland</RootNamespace>
-    <Version>1.2.0.0</Version>
+    <Version>1.0.0.0</Version>
     <!-- ClassIsland creates this component through DI, not the parameterless runtime XAML loader. -->
     <NoWarn>$(NoWarn);AVLN3001</NoWarn>
     <PackagePlugin>true</PackagePlugin>
@@ -40,6 +40,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="LICENSE">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

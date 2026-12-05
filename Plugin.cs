@@ -34,6 +34,7 @@ public sealed class Plugin : PluginBase, IDisposable
         services.AddSingleton<MediaSessionService>();
         services.AddSingleton<LocalLyricsResolver>();
         services.AddSingleton<LrclibClient>();
+        services.AddSingleton<NetEaseLyricsClient>();
         services.AddSingleton<LyricsProvider>();
         services.AddComponent<MediaLyricsComponent, MediaLyricsSettingsControl>();
         services.AddSettingsPage<MediaLyricsSettingsPage>();

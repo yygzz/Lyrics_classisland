@@ -17,6 +17,7 @@ public class MediaLyricsViewModelTests
         var lyrics = new LyricsProvider(
             new LocalLyricsResolver(),
             new LrclibClient(globalSettings),
+            new NetEaseLyricsClient(globalSettings),
             NullLogger<LyricsProvider>.Instance);
         var viewModel = new MediaLyricsViewModel(media, lyrics, globalSettings);
 

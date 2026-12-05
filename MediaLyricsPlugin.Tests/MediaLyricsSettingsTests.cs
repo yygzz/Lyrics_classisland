@@ -42,6 +42,8 @@ public class MediaLyricsSettingsTests
     {
         var global = new PluginSettings
         {
+            EnableNetEaseLyrics = false,
+            NetEaseLyricsApiUrl = "http://127.0.0.1:3000",
             TitleFontSize = 14,
             LyricsFontSize = 18,
             LyricsSemiBold = true,
@@ -57,6 +59,8 @@ public class MediaLyricsSettingsTests
         var component = new MediaLyricsSettings();
 
         var inherited = EffectiveMediaLyricsSettings.Resolve(component, global);
+        Assert.False(inherited.EnableNetEaseLyrics);
+        Assert.Equal("http://127.0.0.1:3000", inherited.NetEaseLyricsApiUrl);
         Assert.Equal(14, inherited.TitleFontSize);
         Assert.Equal(18, inherited.LyricsFontSize);
         Assert.True(inherited.LyricsSemiBold);
@@ -138,6 +142,9 @@ public class MediaLyricsSettingsTests
         var settings = new PluginSettings
         {
             EnableOnlineLyrics = false,
+            EnableNetEaseLyrics = false,
+            NetEaseLyricsApiUrl = "http://127.0.0.1:3000",
+            NetEaseLyricsTranslation = true,
             TitleFontSize = 18,
             LyricsFontSize = 20,
             LyricsSemiBold = false,
@@ -152,6 +159,9 @@ public class MediaLyricsSettingsTests
         settings.ResetToDefaults();
 
         Assert.True(settings.EnableOnlineLyrics);
+        Assert.True(settings.EnableNetEaseLyrics);
+        Assert.Equal(PluginSettings.DefaultNetEaseLyricsApiUrl, settings.NetEaseLyricsApiUrl);
+        Assert.False(settings.NetEaseLyricsTranslation);
         Assert.Equal(14, settings.TitleFontSize);
         Assert.Equal(18, settings.LyricsFontSize);
         Assert.True(settings.LyricsSemiBold);

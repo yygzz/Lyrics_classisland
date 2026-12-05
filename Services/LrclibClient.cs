@@ -5,7 +5,7 @@ using LyricsClassIsland.Models;
 
 namespace LyricsClassIsland.Services;
 
-public sealed class LrclibClient
+public class LrclibClient
 {
     private static readonly HttpClient Client = new()
     {
@@ -30,7 +30,7 @@ public sealed class LrclibClient
         Client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
     }
 
-    public async Task<LyricsLoadResult> GetAsync(MediaSnapshot track, CancellationToken cancellationToken)
+    public virtual async Task<LyricsLoadResult> GetAsync(MediaSnapshot track, CancellationToken cancellationToken)
     {
         var artist = string.IsNullOrWhiteSpace(track.Artist) ? track.AlbumArtist : track.Artist;
         if (string.IsNullOrWhiteSpace(track.Title) || string.IsNullOrWhiteSpace(artist))
