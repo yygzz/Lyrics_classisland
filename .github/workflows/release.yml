@@ -13,11 +13,17 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # 本仓库使用 SHA-256 对象格式。actions/checkout 在浅克隆下会按提交 SHA
-          # 直接 fetch，而服务端不支持按 oid 取对象，因此改为按 ref 名完整拉取。
-          fetch-depth: 0
+        shell: bash
+        env:
+          GIT_TOKEN: ${{ github.token }}
+        run: |
+          # 本仓库使用 SHA-256 对象格式，actions/checkout 会 init 出 SHA-1 仓库导致
+          # “mismatched algorithms”。这里手动以 sha256 初始化并按 tag 名拉取。
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GIT_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "+refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+          git checkout --force "refs/tags/${GITHUB_REF_NAME}"
+          git log -1 --format='%H %s'
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
