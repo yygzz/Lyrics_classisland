@@ -28,6 +28,18 @@ public class LrcParserTests
     }
 
     [Fact]
+    public void SourceLabel_ShortensKnownSources()
+    {
+        Assert.Equal("本地 LRC", LrcParser.Parse("[00:01.00]line\n", "本地 LRC · 歌手 - 歌曲名.lrc").SourceLabel);
+        Assert.Equal("LRCLIB", new LyricsDocument([], true, false, "LRCLIB").SourceLabel);
+        Assert.Equal("LRCLIB", new LyricsDocument([], false, false, "LRCLIB（无时间轴）").SourceLabel);
+        Assert.Equal("网易云音乐", new LyricsDocument([], true, false, "网易云音乐").SourceLabel);
+        Assert.Equal("网易云音乐", new LyricsDocument([], true, false, "网易云音乐 · 翻译").SourceLabel);
+        Assert.Equal("自定义来源", new LyricsDocument([], false, false, "自定义来源").SourceLabel);
+        Assert.Equal(string.Empty, LyricsDocument.Empty.SourceLabel);
+    }
+
+    [Fact]
     public void ActiveLine_UsesLatestTimestamp()
     {
         var document = LrcParser.Parse("[00:00]a\n[00:10]b\n[00:20]c\n", "test");

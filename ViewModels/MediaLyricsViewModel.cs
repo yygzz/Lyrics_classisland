@@ -16,6 +16,7 @@ public sealed class MediaLyricsViewModel(
     private MediaSnapshot _snapshot = mediaSessionService.Current;
     private CancellationTokenSource? _lyricsCancellation;
     private LyricsDocument? _lyrics;
+    private string _lyricsSourceLabel = string.Empty;
     private string _lyricsTrackKey = string.Empty;
     private bool _isActive;
 
@@ -254,6 +255,7 @@ public sealed class MediaLyricsViewModel(
         _lyricsCancellation = null;
         _lyricsTrackKey = string.Empty;
         _lyrics = null;
+        _lyricsSourceLabel = string.Empty;
     }
 
     private void OnMediaStateChanged(object? sender, MediaSnapshot snapshot)
@@ -290,6 +292,7 @@ public sealed class MediaLyricsViewModel(
             _lyricsCancellation?.Cancel();
             _lyricsTrackKey = string.Empty;
             _lyrics = null;
+            _lyricsSourceLabel = string.Empty;
             Title = string.IsNullOrWhiteSpace(snapshot.ErrorMessage) ? "暂无正在播放的媒体" : "媒体会话不可用";
             Artist = string.Empty;
             Album = string.Empty;
@@ -300,6 +303,7 @@ public sealed class MediaLyricsViewModel(
             PreviousLyric = string.Empty;
             CurrentLyric = "等待歌曲播放";
             NextLyric = string.Empty;
+            UpdateMediaSubtitle();
             return;
         }
 
@@ -312,10 +316,12 @@ public sealed class MediaLyricsViewModel(
         {
             _lyricsTrackKey = snapshot.TrackKey;
             _lyrics = null;
+            _lyricsSourceLabel = string.Empty;
             StatusMessage = "正在匹配歌词…";
             _ = LoadLyricsAsync(snapshot, _lyricsTrackKey);
         }
 
+        UpdateMediaSubtitle();
         UpdateLyricLines();
     }
 
@@ -340,7 +346,9 @@ public sealed class MediaLyricsViewModel(
                 }
 
                 _lyrics = result.Document;
+                _lyricsSourceLabel = result.Document?.SourceLabel ?? string.Empty;
                 StatusMessage = result.StatusMessage;
+                UpdateMediaSubtitle();
                 UpdateLyricLines();
             });
         }
@@ -411,6 +419,10 @@ public sealed class MediaLyricsViewModel(
             {
                 UpdateLyricLines();
             }
+            else if (e.PropertyName == nameof(PluginSettings.ShowLyricsSource))
+            {
+                UpdateMediaSubtitle();
+            }
         });
     }
 
@@ -434,7 +446,18 @@ public sealed class MediaLyricsViewModel(
                 break;
         }
 
+        AppendLyricsSource(parts);
+
         MediaSubtitle = string.Join(" · ", parts);
+    }
+
+    private void AppendLyricsSource(List<string> parts)
+    {
+        // 来源只在歌词命中后存在，直接追加，不参与上面的歌名/歌手去重。
+        if (_effectiveSettings is { ShowLyricsSource: true } && _lyricsSourceLabel.Length > 0)
+        {
+            parts.Add(_lyricsSourceLabel);
+        }
     }
 
     private void AddSubtitlePart(List<string> parts, string? value)

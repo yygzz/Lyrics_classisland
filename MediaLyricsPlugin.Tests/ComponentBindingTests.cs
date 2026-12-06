@@ -136,7 +136,8 @@ public class ComponentBindingTests
         Assert.Equal(new[] { "歌词来源", "文字显示", "封面与进度", "高级" }, sections.Select(section => section.Children.OfType<TextBlock>().Last().Text));
         Assert.Empty(root.GetVisualDescendants().OfType<TabControl>());
         var expanders = root.GetVisualDescendants().OfType<global::FluentAvalonia.UI.Controls.SettingsExpander>().ToList();
-        Assert.Equal(18, expanders.Count);
+        Assert.Equal(19, expanders.Count);
+        Assert.Contains(expanders, expander => expander.Header as string == "显示歌词来源");
         window.Close();
     }
 

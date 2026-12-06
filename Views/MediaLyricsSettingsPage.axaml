@@ -60,6 +60,14 @@
                 </fluent:SettingsExpander.Footer>
             </fluent:SettingsExpander>
 
+            <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE946;}"
+                                     Header="显示歌词来源"
+                                     Description="在歌曲信息副标题末尾追加当前歌词的来源（本地 LRC / LRCLIB / 网易云音乐）；副标题设为“不显示”时单独显示来源，未找到歌词时不显示。">
+                <fluent:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowLyricsSource, Mode=TwoWay}" />
+                </fluent:SettingsExpander.Footer>
+            </fluent:SettingsExpander>
+
             <fluent:SettingsExpander IconSource="{ci:FluentIconSource &#xE304;}"
                                      Header="歌词偏移"
                                      Description="歌词整体提前或延后；正值表示歌词更早出现，负值表示更晚出现。">

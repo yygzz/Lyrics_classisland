@@ -12,6 +12,7 @@ public sealed class PluginSettings : ObservableObject
     private bool _enableNetEaseLyrics = true;
     private string _netEaseLyricsApiUrl = DefaultNetEaseLyricsApiUrl;
     private bool _netEaseLyricsTranslation;
+    private bool _showLyricsSource = true;
     private string _lyricsDirectory = DefaultLyricsDirectory;
     private double _titleFontSize = 14;
     private double _lyricsFontSize = 18;
@@ -57,6 +58,13 @@ public sealed class PluginSettings : ObservableObject
     {
         get => _netEaseLyricsTranslation;
         set => SetProperty(ref _netEaseLyricsTranslation, value);
+    }
+
+    /// <summary>在副标题末尾显示当前歌词的来源（本地 LRC / LRCLIB / 网易云音乐）。</summary>
+    public bool ShowLyricsSource
+    {
+        get => _showLyricsSource;
+        set => SetProperty(ref _showLyricsSource, value);
     }
 
     public double TitleFontSize
@@ -157,6 +165,7 @@ public sealed class PluginSettings : ObservableObject
         EnableNetEaseLyrics = true;
         NetEaseLyricsApiUrl = DefaultNetEaseLyricsApiUrl;
         NetEaseLyricsTranslation = false;
+        ShowLyricsSource = true;
         LyricsDirectory = DefaultLyricsDirectory;
         TitleFontSize = 14;
         LyricsFontSize = 18;

@@ -1,6 +1,6 @@
 id: lyricsclassisland.media
 name: 媒体歌词
-description: 读取 Windows 当前媒体会话，显示歌曲、歌手、专辑、封面与播放进度；按本地 LRC、LRCLIB、网易云公开歌词接口顺序查询，支持逐行同步、进度偏移与封面超时保护，外观随主界面主题自动适配。支持自定义标题与歌词字号字重、副标题内容、封面大小圆角与进度条高度。
+description: 读取 Windows 当前媒体会话，显示歌曲、歌手、专辑、封面与播放进度；按本地 LRC、LRCLIB、网易云公开歌词接口顺序查询，支持逐行同步、进度偏移与封面超时保护，外观随主界面主题自动适配。支持自定义标题与歌词字号字重、副标题内容、封面大小圆角与进度条高度，并可选择在副标题显示歌词来源。
 entranceAssembly: MediaLyricsPlugin.dll
 apiVersion: 2.1.0.1
 version: 1.0.0.0

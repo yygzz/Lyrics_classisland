@@ -44,6 +44,7 @@ public class MediaLyricsSettingsTests
         {
             EnableNetEaseLyrics = false,
             NetEaseLyricsApiUrl = "http://127.0.0.1:3000",
+            ShowLyricsSource = false,
             TitleFontSize = 14,
             LyricsFontSize = 18,
             LyricsSemiBold = true,
@@ -61,6 +62,7 @@ public class MediaLyricsSettingsTests
         var inherited = EffectiveMediaLyricsSettings.Resolve(component, global);
         Assert.False(inherited.EnableNetEaseLyrics);
         Assert.Equal("http://127.0.0.1:3000", inherited.NetEaseLyricsApiUrl);
+        Assert.False(inherited.ShowLyricsSource);
         Assert.Equal(14, inherited.TitleFontSize);
         Assert.Equal(18, inherited.LyricsFontSize);
         Assert.True(inherited.LyricsSemiBold);
@@ -93,6 +95,8 @@ public class MediaLyricsSettingsTests
         Assert.Equal(6, overridden.CoverCornerRadius);
         Assert.Equal(4, overridden.ProgressHeight);
         Assert.True(overridden.ShowProgress);
+        // 歌词来源显示仅跟随全局，不可按组件覆盖。
+        Assert.False(overridden.ShowLyricsSource);
     }
 
     [Fact]
@@ -145,6 +149,7 @@ public class MediaLyricsSettingsTests
             EnableNetEaseLyrics = false,
             NetEaseLyricsApiUrl = "http://127.0.0.1:3000",
             NetEaseLyricsTranslation = true,
+            ShowLyricsSource = false,
             TitleFontSize = 18,
             LyricsFontSize = 20,
             LyricsSemiBold = false,
@@ -162,6 +167,7 @@ public class MediaLyricsSettingsTests
         Assert.True(settings.EnableNetEaseLyrics);
         Assert.Equal(PluginSettings.DefaultNetEaseLyricsApiUrl, settings.NetEaseLyricsApiUrl);
         Assert.False(settings.NetEaseLyricsTranslation);
+        Assert.True(settings.ShowLyricsSource);
         Assert.Equal(14, settings.TitleFontSize);
         Assert.Equal(18, settings.LyricsFontSize);
         Assert.True(settings.LyricsSemiBold);

@@ -14,6 +14,30 @@ public sealed record LyricsDocument(
     public static LyricsDocument InstrumentalDocument(string source) =>
         new([], false, true, source);
 
+    /// <summary>副标题展示用的简短来源名，去掉文件名与「翻译」「无时间轴」等后缀。</summary>
+    public string SourceLabel
+    {
+        get
+        {
+            if (Source.StartsWith("本地 LRC", StringComparison.Ordinal))
+            {
+                return "本地 LRC";
+            }
+
+            if (Source.StartsWith("LRCLIB", StringComparison.Ordinal))
+            {
+                return "LRCLIB";
+            }
+
+            if (Source.StartsWith("网易云音乐", StringComparison.Ordinal))
+            {
+                return "网易云音乐";
+            }
+
+            return Source;
+        }
+    }
+
     public int GetActiveLineIndex(TimeSpan position, TimeSpan duration)
     {
         if (Lines.Count == 0)

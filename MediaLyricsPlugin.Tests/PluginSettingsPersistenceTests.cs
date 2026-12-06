@@ -18,6 +18,7 @@ public class PluginSettingsPersistenceTests
                 EnableNetEaseLyrics = false,
                 NetEaseLyricsApiUrl = "",
                 NetEaseLyricsTranslation = true,
+                ShowLyricsSource = false,
                 LyricsDirectory = @"D:\Lyrics",
                 LyricsFontSize = 20,
                 ThumbnailTimeoutMilliseconds = 800,
@@ -33,6 +34,7 @@ public class PluginSettingsPersistenceTests
             Assert.False(actual.EnableNetEaseLyrics);
             Assert.Equal(string.Empty, actual.NetEaseLyricsApiUrl);
             Assert.True(actual.NetEaseLyricsTranslation);
+            Assert.False(actual.ShowLyricsSource);
             Assert.Equal(@"D:\Lyrics", actual.LyricsDirectory);
             Assert.Equal(20, actual.LyricsFontSize);
             Assert.Equal(800, actual.ThumbnailTimeoutMilliseconds);
