@@ -12,6 +12,8 @@ namespace LyricsClassIsland.Services;
 public sealed class MediaSessionService(PluginSettings settings, ILogger<MediaSessionService> logger) : IDisposable
 {
     private static readonly TimeSpan MediaPropertiesTimeout = TimeSpan.FromSeconds(2);
+    // 兜底重读间隔：播放器偶发漏发 MediaPropertiesChanged 时，仍能在数秒内自动恢复媒体信息。
+    private static readonly TimeSpan SafetyRefreshInterval = TimeSpan.FromSeconds(2);
     private readonly PluginSettings _settings = settings;
     private readonly object _stateGate = new();
     private readonly object _lifecycleGate = new();
@@ -42,6 +44,7 @@ public sealed class MediaSessionService(PluginSettings settings, ILogger<MediaSe
     private bool _isPlaying;
     private double _playbackRate = 1;
     private DateTimeOffset _lastUpdatedTime = DateTimeOffset.UtcNow;
+    private DateTimeOffset _lastPropertiesRefreshUtc = DateTimeOffset.UtcNow;
     private bool _hasTimeline;
     private long _playbackRevision;
     private string _errorMessage = string.Empty;
@@ -435,6 +438,7 @@ public sealed class MediaSessionService(PluginSettings settings, ILogger<MediaSe
                     _lastUpdatedTime = updatedAt.ToUniversalTime();
                 }
                 _errorMessage = string.Empty;
+                _lastPropertiesRefreshUtc = DateTimeOffset.UtcNow;
             }
 
             Publish(thumbnailChanged ? previousThumbnail : null);
@@ -622,6 +626,7 @@ public sealed class MediaSessionService(PluginSettings settings, ILogger<MediaSe
                 var interval = Math.Clamp(_settings.ProgressRefreshIntervalMilliseconds, 100, 2000);
                 await Task.Delay(interval, cancellationToken).ConfigureAwait(false);
                 Publish();
+                _ = SweepRefreshAsync();
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -630,6 +635,25 @@ public sealed class MediaSessionService(PluginSettings settings, ILogger<MediaSe
         catch (ObjectDisposedException)
         {
         }
+    }
+
+    private async Task SweepRefreshAsync()
+    {
+        GlobalSystemMediaTransportControlsSession? session;
+        lock (_stateGate)
+        {
+            session = _session;
+            if (session == null ||
+                DateTimeOffset.UtcNow - _lastPropertiesRefreshUtc < SafetyRefreshInterval)
+            {
+                return;
+            }
+
+            // 提前刷新时间戳，避免兜底扫描被连续 tick 重复触发。
+            _lastPropertiesRefreshUtc = DateTimeOffset.UtcNow;
+        }
+
+        await RefreshSafelyAsync(session).ConfigureAwait(false);
     }
 
     private void Publish(Bitmap? disposingThumbnail = null)
